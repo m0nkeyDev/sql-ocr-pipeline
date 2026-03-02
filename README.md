@@ -24,7 +24,7 @@ A professional PHP script that reads documents from a MySQL database, processes 
 ### Clone or Download the Project
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/m0nkeyDev/sql-ocr-pipeline
 cd php-ocr-client
 ```
 
@@ -51,85 +51,12 @@ TABLE_NAME=solicitudes
 API_ENDPOINT=https://api.example.com/ocr
 API_KEY=your_api_key_here
 
-# Encryption Configuration
-ENCRYPTION_KEY=32_character_encryption_key_here_must_be_32_chars
-ENCRYPTION_METHOD=AES-256-CBC
-
 # Directory Configuration
 DOCUMENTS_DIR=/path/to/documents/
 ```
 
 ### Set Up Database
 
-Create the database and user if they don't exist:
-
-```sql
-CREATE DATABASE ocr_database CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-CREATE USER 'ocr_user'@'localhost' IDENTIFIED BY 'secure_password';
-GRANT ALL PRIVILEGES ON ocr_database.* TO 'ocr_user'@'localhost';
-FLUSH PRIVILEGES;
-```
-
-The script will automatically create the required `documents` table on first run.
-
-### Prepare Documents Directory
-
-Create the directory where your documents are stored and ensure it has proper read permissions:
-
-```bash
-mkdir -p /path/to/documents/
-chmod 755 /path/to/documents/
-```
-
-### Set Up Web Server (Apache/Nginx)
-
-#### Apache Configuration
-
-Create a virtual host configuration:
-
-```apache
-<VirtualHost *:80>
-    ServerName ocr-client.local
-    DocumentRoot /path/to/php-ocr-client
-    
-    <Directory /path/to/php-ocr-client>
-        Options Indexes FollowSymLinks
-        AllowOverride All
-        Require all granted
-    </Directory>
-    
-    ErrorLog ${APACHE_LOG_DIR}/ocr-client-error.log
-    CustomLog ${APACHE_LOG_DIR}/ocr-client-access.log combined
-</VirtualHost>
-```
-
-#### Nginx Configuration
-
-Create a server block:
-
-```nginx
-server {
-    listen 80;
-    server_name ocr-client.local;
-    root /path/to/php-ocr-client;
-    index index.php;
-
-    location / {
-        try_files $uri $uri/ /index.php?$query_string;
-    }
-
-    location ~ \.php$ {
-        include snippets/fastcgi-php.conf;
-        fastcgi_pass unix:/var/run/php/php8.0-fpm.sock;
-        fastcgi_param SCRIPT_FILENAME $realpath_root$fastcgi_script_name;
-        include fastcgi_params;
-    }
-
-    location ~ /\.ht {
-        deny all;
-    }
-}
-```
 
 ## Usage
 
